@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/* ==========================================================================
+   DESIGN TOKENS — Netflix Executive BI
+   Void-black control-room palette. Red is a signal, not decoration —
+   used only for the primary brand mark, live/alert states, and the
+   "signal scan" motif. Data series lean on amber/teal/violet so charts
+   stay legible without competing with the brand accent.
+   ========================================================================== */
+@theme {
+  --color-void: #0b0b0d;
+  --color-panel: #141417;
+  --color-panel-raised: #1c1c20;
+  --color-border-soft: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  --color-brand-red: #e50914;
+  --color-brand-red-dim: #8a0710;
+  --color-signal-amber: #f5c518;
+  --color-signal-teal: #2dd4bf;
+  --color-signal-violet: #8b7cf6;
+  --color-signal-rose: #fb7185;
+
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #9a9aa1;
+  --color-text-tertiary: #5f5f66;
+
+  --font-display: 'Bebas Neue', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html {
+  background: var(--color-void);
+  color: var(--color-text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-void);
+  min-height: 100vh;
+}
+
+/* Glassmorphism panel — the base surface for every card in the app */
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--color-border-soft);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel-raised {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Signature element: signal-scan sweep, used on KPI cards + chart headers
+   on mount — a thin light pass suggesting a readout coming online. */
+@keyframes signal-scan {
+  0% { transform: translateX(-120%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+.signal-scan {
+  position: relative;
+  overflow: hidden;
+}
+.signal-scan::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.35), transparent);
+  animation: signal-scan 1.8s ease-out 1;
+  pointer-events: none;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-void); }
+::-webkit-scrollbar-thumb { background: var(--color-panel-raised); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-border-strong); }
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Print stylesheet — used by the Reports page "Print / Save PDF" action.
+   Hides navigation chrome and flattens glass panels to plain white-on-black
+   readable print output. */
+@media print {
+  aside, nav, .print\:hidden { display: none !important; }
+  body, html { background: #fff !important; }
+  #executive-report {
+    color: #111 !important;
+  }
+  #executive-report .glass-panel, #executive-report .glass-panel-raised {
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+  #executive-report * {
+    color: #111 !important;
+  }
+}
+

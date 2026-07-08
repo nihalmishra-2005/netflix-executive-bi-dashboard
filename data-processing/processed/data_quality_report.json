@@ -1,0 +1,20 @@
+{
+  "total_raw_rows": 8807,
+  "missing_before": {
+    "show_id": 0,
+    "type": 0,
+    "title": 0,
+    "director": 2634,
+    "cast": 825,
+    "country": 831,
+    "date_added": 10,
+    "release_year": 0,
+    "rating": 4,
+    "duration": 3,
+    "listed_in": 0,
+    "description": 0
+  },
+  "shifted_column_rows_fixed": 3,
+  "duplicates_removed": 0,
+  "total_clean_rows": 8807
+}
